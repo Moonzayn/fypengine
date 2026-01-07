@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Content Intelligence LITE - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok Intelligence LITE</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-icon" id="refresh-btn">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <div class="status-indicator" id="system-status">
+                    <span class="status-dot"></span>
+                    <span>System Active</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#scraping" class="nav-item" data-section="scraping">
+                    <i class="fas fa-spider"></i>
+                    <span>Scraping</span>
+                </a>
+                <a href="#analysis" class="nav-item" data-section="analysis">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </a>
+                <a href="#generation" class="nav-item" data-section="generation">
+                    <i class="fas fa-magic"></i>
+                    <span>AI Generator</span>
+                </a>
+                <a href="#repurpose" class="nav-item" data-section="repurpose">
+                    <i class="fas fa-video"></i>
+                    <span>Repurpose</span>
+                </a>
+                <a href="#scheduler" class="nav-item" data-section="scheduler">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Scheduler</span>
+                </a>
+                <a href="#data" class="nav-item" data-section="data">
+                    <i class="fas fa-database"></i>
+                    <span>Data</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <h1>Dashboard</h1>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon trending">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Trending Videos</h3>
+                            <p class="stat-value" id="trending-count">0</p>
+                            <span class="stat-label">Last 24h</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon hashtag">
+                            <i class="fas fa-hashtag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Hashtags</h3>
+                            <p class="stat-value" id="hashtag-count">0</p>
+                            <span class="stat-label">Tracked</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon sound">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Sounds</h3>
+                            <p class="stat-value" id="sound-count">0</p>
+                            <span class="stat-label">Trending</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon scheduled">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Scheduled</h3>
+                            <p class="stat-value" id="scheduled-count">0</p>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Briefing -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Daily Briefing</h2>
+                        <button class="btn btn-sm btn-primary" id="generate-briefing">
+                            <i class="fas fa-sync"></i> Generate
+                        </button>
+                    </div>
+                    <div class="card-body" id="briefing-content">
+                        <div class="loading-placeholder">
+                            <p>Click "Generate" to create today's briefing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="action-grid">
+                            <button class="action-btn" onclick="quickAction('scrape-all')">
+                                <i class="fas fa-download"></i>
+                                <span>Scrape All Data</span>
+                            </button>
+                            <button class="action-btn" onclick="quickAction('analyze-all')">
+                                <i class="fas fa-analytics"></i>
+                                <span>Run Analysis</span>
+                            </button>
+                            <button class="action-btn" onclick="quickAction('generate-ideas')">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Generate Ideas</span>
+                            </button>
+                            <button class="action-btn" onclick="quickAction('start-autopost')">
+                                <i class="fas fa-play"></i>
+                                <span>Start Auto-Post</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scraping Section -->
+            <section id="scraping" class="content-section">
+                <h1>Data Scraping</h1>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Scraping Control</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="scraping-controls">
+                            <div class="control-group">
+                                <label>Target:</label>
+                                <select id="scrape-target" class="form-select">
+                                    <option value="all">All Data</option>
+                                    <option value="trending">Trending Videos</option>
+                                    <option value="hashtags">Hashtags</option>
+                                    <option value="sounds">Sounds</option>
+                                    <option value="competitors">Competitors</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Max Items:</label>
+                                <input type="number" id="scrape-max" class="form-input" value="50" min="10" max="100">
+                            </div>
+                            <button class="btn btn-primary" id="start-scraping">
+                                <i class="fas fa-play"></i> Start Scraping
+                            </button>
+                        </div>
+                        
+                        <div class="scraping-status" id="scraping-status">
+                            <!-- Status will be shown here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scraping Results -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Latest Results</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="scraping-results">
+                            <div class="loading-placeholder">
+                                <p>No data scraped yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section id="analysis" class="content-section">
+                <h1>Data Analysis</h1>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="virality">Virality</button>
+                    <button class="tab-btn" data-tab="timing">Timing</button>
+                    <button class="tab-btn" data-tab="niche">Niche</button>
+                    <button class="tab-btn" data-tab="competitor">Competitors</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- Virality Tab -->
+                    <div id="virality-tab" class="tab-panel active">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Virality Analysis</h2>
+                                <button class="btn btn-sm btn-primary" onclick="runAnalysis('virality')">
+                                    <i class="fas fa-sync"></i> Analyze
+                                </button>
+                            </div>
+                            <div class="card-body" id="virality-results">
+                                <div class="loading-placeholder">
+                                    <p>Click "Analyze" to run virality analysis</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timing Tab -->
+                    <div id="timing-tab" class="tab-panel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Optimal Posting Times</h2>
+                                <button class="btn btn-sm btn-primary" onclick="runAnalysis('timing')">
+                                    <i class="fas fa-sync"></i> Analyze
+                                </button>
+                            </div>
+                            <div class="card-body" id="timing-results">
+                                <div class="loading-placeholder">
+                                    <p>Click "Analyze" to find optimal posting times</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Niche Tab -->
+                    <div id="niche-tab" class="tab-panel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Niche Opportunities</h2>
+                                <button class="btn btn-sm btn-primary" onclick="runAnalysis('niche')">
+                                    <i class="fas fa-sync"></i> Analyze
+                                </button>
+                            </div>
+                            <div class="card-body" id="niche-results">
+                                <div class="loading-placeholder">
+                                    <p>Click "Analyze" to find niche opportunities</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Competitor Tab -->
+                    <div id="competitor-tab" class="tab-panel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Competitor Analysis</h2>
+                                <button class="btn btn-sm btn-primary" onclick="runAnalysis('competitor')">
+                                    <i class="fas fa-sync"></i> Analyze
+                                </button>
+                            </div>
+                            <div class="card-body" id="competitor-results">
+                                <div class="loading-placeholder">
+                                    <p>Click "Analyze" to analyze competitors</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generation Section -->
+            <section id="generation" class="content-section">
+                <h1>AI Content Generator</h1>
+                
+                <div class="generation-grid">
+                    <!-- Ideas Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>💡 Ideas</h2>
+                        </div>
+                        <div class="card-body">
+                            <input type="number" id="ideas-count" class="form-input" placeholder="Count" value="30" min="1" max="100">
+                            <button class="btn btn-primary btn-block" onclick="generateContent('ideas')">
+                                Generate Ideas
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Scripts Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>📝 Scripts</h2>
+                        </div>
+                        <div class="card-body">
+                            <input type="number" id="scripts-count" class="form-input" placeholder="Count" value="10" min="1" max="50">
+                            <button class="btn btn-primary btn-block" onclick="generateContent('scripts')">
+                                Generate Scripts
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hooks Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>🎯 Hooks</h2>
+                        </div>
+                        <div class="card-body">
+                            <input type="number" id="hooks-count" class="form-input" placeholder="Count" value="10" min="1" max="50">
+                            <button class="btn btn-primary btn-block" onclick="generateContent('hooks')">
+                                Generate Hooks
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Captions Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>✏️ Captions</h2>
+                        </div>
+                        <div class="card-body">
+                            <input type="number" id="captions-count" class="form-input" placeholder="Count" value="10" min="1" max="50">
+                            <button class="btn btn-primary btn-block" onclick="generateContent('captions')">
+                                Generate Captions
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hashtags Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>#️⃣ Hashtags</h2>
+                        </div>
+                        <div class="card-body">
+                            <input type="number" id="hashtags-count" class="form-input" placeholder="Count" value="10" min="1" max="50">
+                            <button class="btn btn-primary btn-block" onclick="generateContent('hashtags')">
+                                Generate Hashtags
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thumbnails Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>🖼️ Thumbnails</h2>
+                        </div>
+                        <div class="card-body">
+                            <input type="number" id="thumbnails-count" class="form-input" placeholder="Count" value="10" min="1" max="50">
+                            <button class="btn btn-primary btn-block" onclick="generateContent('thumbnails')">
+                                Generate Thumbnails
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generation Results -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h2>Generated Content</h2>
+                    </div>
+                    <div class="card-body" id="generation-results">
+                        <div class="loading-placeholder">
+                            <p>Generated content will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Repurpose Section -->
+            <section id="repurpose" class="content-section">
+                <h1>Video Repurposing</h1>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Upload Video</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="upload-area" id="upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop video here or click to browse</p>
+                            <input type="file" id="video-upload" accept="video/*" hidden>
+                        </div>
+                        
+                        <div id="upload-status"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Processing Options</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="processing-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="crop-video" checked>
+                                <span>Crop to 9:16 (TikTok)</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="add-subtitles" checked>
+                                <span>Add Auto Subtitles</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="export-formats" checked>
+                                <span>Export All Formats</span>
+                            </label>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-block" id="process-video" disabled>
+                            <i class="fas fa-cog"></i> Process Video
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Processed Videos -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Processed Videos</h2>
+                    </div>
+                    <div class="card-body" id="processed-videos">
+                        <div class="loading-placeholder">
+                            <p>Processed videos will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scheduler Section -->
+            <section id="scheduler" class="content-section">
+                <h1>Post Scheduler</h1>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Schedule New Post</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Video File:</label>
+                                <input type="text" id="schedule-file" class="form-input" placeholder="Select video file">
+                            </div>
+                            <div class="form-group">
+                                <label>Date & Time:</label>
+                                <input type="datetime-local" id="schedule-datetime" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Platform:</label>
+                                <select id="schedule-platform" class="form-select">
+                                    <option value="tiktok">TikTok</option>
+                                    <option value="instagram">Instagram Reels</option>
+                                    <option value="youtube">YouTube Shorts</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Caption:</label>
+                                <textarea id="schedule-caption" class="form-textarea" rows="3"></textarea>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="add-schedule">
+                            <i class="fas fa-plus"></i> Schedule Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scheduled Posts -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Scheduled Posts</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-sm btn-success" id="start-autopost">
+                                <i class="fas fa-play"></i> Start Auto-Post
+                            </button>
+                            <button class="btn btn-sm btn-danger" id="stop-autopost" style="display:none;">
+                                <i class="fas fa-stop"></i> Stop Auto-Post
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="scheduled-posts">
+                            <div class="loading-placeholder">
+                                <p>No scheduled posts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Section -->
+            <section id="data" class="content-section">
+                <h1>Data Management</h1>
+                
+                <div class="data-grid">
+                    <!-- Trending Data -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Trending Data</h2>
+                            <span class="badge" id="trending-badge">0 items</span>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-sm btn-primary" onclick="viewData('trending')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadData('trending')">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="clearData('trending')">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hashtag Data -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Hashtag Data</h2>
+                            <span class="badge" id="hashtag-badge">0 items</span>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-sm btn-primary" onclick="viewData('hashtags')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadData('hashtags')">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="clearData('hashtags')">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sound Data -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Sound Data</h2>
+                            <span class="badge" id="sound-badge">0 items</span>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-sm btn-primary" onclick="viewData('sounds')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadData('sounds')">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="clearData('sounds')">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Competitor Data -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Competitor Data</h2>
+                            <span class="badge" id="competitor-badge">0 items</span>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-sm btn-primary" onclick="viewData('competitors')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadData('competitors')">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="clearData('competitors')">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Stats -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h2>System Statistics</h2>
+                    </div>
+                    <div class="card-body" id="system-stats">
+                        <div class="loading-placeholder">
+                            <p>Loading statistics...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container"></div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Modal Title</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

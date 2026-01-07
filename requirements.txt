@@ -1,0 +1,62 @@
+# Core Dependencies
+python-dotenv==1.0.0
+requests==2.31.0
+httpx==0.25.2
+aiohttp==3.9.1
+asyncio==3.4.3
+
+# Web Scraping
+playwright==1.40.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+selenium==4.15.2
+undetected-chromedriver==3.5.4
+
+# AI & NLP
+openai==1.6.1
+google-generativeai==0.3.1
+anthropic==0.8.1
+tiktoken==0.5.2
+transformers==4.36.2
+torch==2.1.2
+
+# Video Processing
+moviepy==1.0.3
+ffmpeg-python==0.2.0
+opencv-python==4.8.1.78
+Pillow==10.1.0
+
+# Speech to Text (Subtitles)
+openai-whisper==20231117
+faster-whisper==0.10.0
+pydub==0.25.1
+
+# API Server
+fastapi==0.108.0
+uvicorn==0.25.0
+python-multipart==0.0.6
+aiofiles==23.2.1
+
+# Scheduling
+apscheduler==3.10.4
+schedule==1.2.1
+
+# Browser Automation
+pyautogui==0.9.54
+pyperclip==1.8.2
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Utilities
+loguru==0.7.2
+rich==13.7.0
+typer==0.9.0
+pydantic==2.5.3
+python-dateutil==2.8.2
+tqdm==4.66.1
+
+# Image Processing
+imageio==2.33.1
+imageio-ffmpeg==0.4.9
